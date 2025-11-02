@@ -1,0 +1,431 @@
+version: '3.2'
+
+services:
+
+  # graylog-mongo:
+  #   image: "mongo:3.0"
+  #   volumes:
+  #     - ./graylog/data/mongo:/data/db
+
+  # graylog-elasticsearch:
+  #   image: "elasticsearch:2"
+  #   command: "elasticsearch -Des.cluster.name='graylog'"
+  #   environment:
+  #     ES_HEAP_SIZE: 1g
+  #   volumes:
+  #     - ./graylog/data/elasticsearch:/usr/share/elasticsearch/data
+
+  # graylog:
+  #   image: graylog2/server:2.0.1-1
+  #   volumes:
+  #     - ./graylog/data/journal:/usr/share/graylog/data/journal
+  #     - ./graylog/config:/usr/share/graylog/data/config
+  #   environment:
+  #     GRAYLOG_REST_TRANSPORT_URI: http://127.0.0.1:12900
+  #   links:
+  #     - graylog-mongo:mongo
+  #     - graylog-elasticsearch:elasticsearch
+  #   ports:
+  #     - "9000:9000"
+  #     - "12900:12900"
+  #     - "12201:12201"
+  #     - "12201:12201/udp"
+
+  # graylog:
+  #   image: graylog2/allinone
+  #   ports:
+  #     - 9000:9000
+  #     - 12201:12201
+  #     - 12201:12201/udp
+  #   volumes:
+  #     - ./graylog/logs:/var/log/graylog
+
+
+  proxy-balancer:
+    build:
+      context: proxy-balancer
+    image: proxy-balancer
+    volumes:
+      - ./proxy-balancer:/work
+    ports:
+      - "18100:80"
+    restart: unless-stopped
+    networks:
+      common_network:
+        aliases:
+          - proxy-balancer
+
+  proxy-instagram1:
+    build:
+      context: proxy-instagram
+    image: proxy-instagram
+    volumes:
+      - ./proxy-instagram:/work
+      - ./.user-data/proxy-instagram1:/mnt/user-data-dir
+      - ../social_ui/media/crawler:/mnt/media
+    ports:
+      - "0.0.0.0:27911:7900"
+    environment:
+      USERNAME: andreapsg88@gmail.com
+      PASSWORD: "Password2020!@#"
+      CACHE_TIME: 168
+      TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+    restart: unless-stopped
+    networks:
+      common_network:
+        aliases:
+          - proxy-instagram1
+
+  # proxy-instagram2:
+  #   build:
+  #     context: proxy-instagram
+  #   image: proxy-instagram
+  #   volumes:
+  #     - ./proxy-instagram:/work
+  #     - ./.user-data/proxy-instagram2:/mnt/user-data-dir
+  #     - ../social_ui/media/crawler:/mnt/media
+  #   ports:
+  #     - "0.0.0.0:27912:7900"
+  #   environment:
+  #     USERNAME: andreapsg88@gmail.com
+  #     PASSWORD: "Password2020!@#"
+  #     CACHE_TIME: 168
+  #     TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+  #   restart: unless-stopped
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - proxy-instagram2
+
+  proxy-linkedin1:
+    build:
+      context: proxy-linkedin
+    image: proxy-linkedin
+    volumes:
+      - ./proxy-linkedin:/work
+      - ./.user-data/proxy-linkedin1:/mnt/user-data-dir
+      - ../social_ui/media/crawler:/mnt/media
+    ports:
+      - "0.0.0.0:27921:7900"
+    environment:
+      LINKEDIN_USERNAME: nexvisionlab@gmail.com
+      LINKEDIN_PASSWORD: Password2020!
+      CACHE_TIME: 168
+      TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+    restart: unless-stopped
+    networks:
+      common_network:
+        aliases:
+          - proxy-linkedin1
+    shm_size: 2g
+
+  proxy-linkedin2:
+    build:
+      context: proxy-linkedin
+    image: proxy-linkedin
+    volumes:
+      - ./proxy-linkedin:/work
+      - ./.user-data/proxy-linkedin2:/mnt/user-data-dir
+      - ../social_ui/media/crawler:/mnt/media
+    ports:
+      - "0.0.0.0:27922:7900"
+    environment:
+      LINKEDIN_USERNAME: nexvisionlab@gmail.com
+      LINKEDIN_PASSWORD: Password2020!
+      CACHE_TIME: 168
+      TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+    restart: unless-stopped
+    networks:
+      common_network:
+        aliases:
+          - proxy-linkedin2
+    shm_size: 2g
+
+  proxy-facebook1:
+    build:
+      context: proxy-facebook
+    image: proxy-facebook
+    volumes:
+      - ./proxy-facebook:/work
+      - ./.user-data/proxy-facebook1:/mnt/user-data-dir
+      - ../social_ui/media/crawler:/mnt/media
+    ports:
+      - "0.0.0.0:27931:7900"
+    environment:
+      USERNAME: andreapsg4@yahoo.com
+      PASSWORD: "Password2020!@#$$%"
+      CACHE_TIME: 168
+      TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+    restart: unless-stopped
+    networks:
+      common_network:
+        aliases:
+          - proxy-facebook1
+
+  # proxy-facebook2:
+  #   build:
+  #     context: proxy-facebook
+  #   image: proxy-facebook
+  #   volumes:
+  #     - ./proxy-facebook:/work
+  #     - ./.user-data/proxy-facebook2:/mnt/user-data-dir
+  #     - ../social_ui/media/crawler:/mnt/media
+  #   ports:
+  #     - "0.0.0.0:27932:7900"
+  #   environment:
+  #     USERNAME: andreapsg8@gmail.com
+  #     PASSWORD: Password2020!
+  #     CACHE_TIME: 168
+  #     TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+  #   restart: unless-stopped
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - proxy-facebook2
+
+  # proxy-facebook3:
+  #   build:
+  #     context: proxy-facebook
+  #   image: proxy-facebook
+  #   volumes:
+  #     - ./proxy-facebook:/work
+  #     - ./.user-data/proxy-facebook3:/mnt/user-data-dir
+  #     - ../social_ui/media/crawler:/mnt/media
+  #   ports:
+  #     - "0.0.0.0:27933:7900"
+  #   environment:
+  #     USERNAME: andreapsg88@gmail.com
+  #     PASSWORD: Password2020!@#
+  #     CACHE_TIME: 168
+  #     TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+  #   restart: unless-stopped
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - proxy-facebook3
+
+  proxy-twitter1:
+    build:
+      context: proxy-twitter
+    image: proxy-twitter
+    volumes:
+      - ./proxy-twitter:/work
+      - ./.user-data/proxy-twitter1:/mnt/user-data-dir
+      - ../social_ui/media/crawler:/mnt/media
+    ports:
+      - "0.0.0.0:27941:7900"
+    environment:
+      TWITTER_USERNAME: nexvisionlab@gmail.com
+      TWITTER_PASSWORD: "Password2020!@#"
+      CACHE_TIME: 168
+      TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+    restart: unless-stopped
+    networks:
+      common_network:
+        aliases:
+          - proxy-twitter1
+
+  proxy-twitter2:
+    build:
+      context: proxy-twitter
+    image: proxy-twitter
+    volumes:
+      - ./proxy-twitter:/work
+      - ./.user-data/proxy-twitter2:/mnt/user-data-dir
+      - ../social_ui/media/crawler:/mnt/media
+    ports:
+      - "0.0.0.0:27942:7900"
+    environment:
+      TWITTER_USERNAME: emilia.wong.hk@gmail.com
+      TWITTER_PASSWORD: Password2020!
+      CACHE_TIME: 168
+      TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+    restart: unless-stopped
+    networks:
+      common_network:
+        aliases:
+          - proxy-twitter2
+
+  proxy-tiktok1:
+    build:
+      context: proxy-tiktok
+    image: proxy-tiktok
+    volumes:
+      - ./proxy-tiktok:/work
+      - ./.user-data/proxy-tiktok1:/mnt/user-data-dir
+      - ../social_ui/media/crawler:/mnt/media
+    ports:
+      - "0.0.0.0:27951:7900"
+    environment:
+      USERNAME: emilia.wong.hk@gmail.com
+      PASSWORD: Password2020!
+      CACHE_TIME: 168
+      TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+    restart: unless-stopped
+    networks:
+      common_network:
+        aliases:
+          - proxy-tiktok1
+
+  # proxy-tiktok2:
+  #   build:
+  #     context: proxy-tiktok
+  #   image: proxy-tiktok
+  #   volumes:
+  #     - ./proxy-tiktok:/work
+  #     - ./.user-data/proxy-tiktok2:/mnt/user-data-dir
+  #     - ../social_ui/media/crawler:/mnt/media
+  #   ports:
+  #     - "0.0.0.0:27952:7900"
+  #   environment:
+  #     USERNAME: irina.volkovas@outlook.com
+  #     PASSWORD: Password2020!
+  #     CACHE_TIME: 168
+  #     TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+  #   restart: unless-stopped
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - proxy-tiktok2
+
+  # proxy-amazon1:
+  #   build:
+  #     context: proxy-amazon
+  #   image: proxy-amazon
+  #   volumes:
+  #     - ./proxy-amazon:/work
+  #     - ./.user-data/proxy-amazon1:/mnt/user-data-dir
+  #     - ../social_ui/media/crawler:/mnt/media
+  #   ports:
+  #     - "0.0.0.0:27961:7900"
+  #   environment:
+  #     CACHE_TIME: 168
+  #     TCAPTCHA_API_KEY: 5053e1721ce8ea1e8b63ed739585b0f0
+  #   restart: unless-stopped
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - proxy-amazon1
+
+  proxy-youtube1:
+    build:
+      context: proxy-youtube
+    image: proxy-youtube
+    volumes:
+      - ./proxy-youtube:/work
+      - ../social_ui/media/crawler:/mnt/media
+    environment:
+      CACHE_TIME: 48
+      GOOGLE_KEY: AIzaSyA8vgVR7afiVy2iYAIjMbmpWoPpq5HP6RY
+    restart: unless-stopped
+    networks:
+      common_network:
+        aliases:
+          - proxy-youtube1
+
+  # redis:
+  #   image: redis:3.0
+  #   restart: unless-stopped
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - redis
+
+  # mongodb:
+  #   image: mongo:3.2.11
+  #   command: mongod -auth
+  #   volumes:
+  #     - /work/storage2/social-volume/mongo_data_dir:/data/db
+  #   ports:
+  #     - "127.0.0.1:37017:27017"
+  #   restart: unless-stopped
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - mongodb
+
+  # smm-db:
+  #   build: smm-db
+  #   ports:
+  #     - "3307:3306"
+  #   volumes:
+  #     - /work/storage2/social-volume/mysql-data:/var/lib/mysql
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - smm-db
+
+  # solr:
+  #   image: solr:6.6.6
+  #   ports:
+  #     - "127.0.0.1:8983:8983"
+  #   volumes:
+  #     - /work/storage2/social-volume/solr-cores:/opt/solr/server/solr
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: '3.0'
+  #         memory: 8G
+  #   environment:
+  #     LOG4J_PROPS: /opt/solr/server/solr/log4j.properties
+  #     SOLR_JAVA_MEM: "-Xms8g -Xmx8g"
+  #   restart: unless-stopped
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #        - solr
+  # web:
+  #   build:
+  #     context: web-service
+  #   image: web
+  #   volumes:
+  #     - ./web-service/site:/var/www/site
+  #   ports:
+  #     - "0.0.0.0:4600:80"
+  #   restart: unless-stopped
+  #   environment:
+  #     MONGO_USER: admin
+  #     MONGO_PASSWORD: 88npakaWWY94z4WkCPeDRAVpc33kXaHC
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - web
+  #   depends_on:
+  #     - redis
+  #     - mongodb
+  #     - solr
+
+  # streammanager:
+  #   build:
+  #     context: stream-manager-service
+  #   image: streammanager:0.5
+  #   volumes:
+  #     - ./stream-manager-service/mklab-stream-manager:/mklab-stream-manager
+  #     - ./stream-manager-service/python-script:/python-script
+  #     - ./stream-manager-service/conf:/stream_manager/conf
+  #     - ../social_ui/media/telegram-resources:/stream_manager/telegram-resources
+  #   restart: unless-stopped
+  #   environment:
+  #     MONGO_USER: admin
+  #     MONGO_PASSWORD: 88npakaWWY94z4WkCPeDRAVpc33kXaHC
+  #   networks:
+  #     common_network:
+  #       aliases:
+  #         - streammanager
+  #   depends_on:
+  #     - redis
+  #     - mongodb
+      # - solr
+#    logging:
+#      driver: gelf
+#      options:
+#        gelf-address: "udp://localhost:12201"
+
+
+
+networks:
+  common_network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.16.58.0/24

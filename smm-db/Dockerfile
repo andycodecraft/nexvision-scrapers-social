@@ -1,0 +1,6 @@
+FROM mariadb:10.2
+ENV MYSQL_USER=smmui
+ENV MYSQL_PASSWORD=0shP1WCl2042ndMIpf
+ENV MYSQL_DATABASE=smmui
+ENV MYSQL_ROOT_PASSWORD=BEGVf1P8gfri3UjGTl
+COPY schema.sql /docker-entrypoint-initdb.d/

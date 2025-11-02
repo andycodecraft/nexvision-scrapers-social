@@ -1,0 +1,16 @@
+
+
+
+# Twitter
+
+API Key : QK3L8DarkvpUwwTF7Fwrzm6mF
+API Secret Key : l9yZn96ipoDzlnof3B6tJoaRKWcL0yK7WRLRmaYDLkWTwsbIrK
+Access Token: 1222327012963966976-PJBiuHIhU93nZ9B5sLtLhEsVsZkHFs
+Access Token Secret : hRD8O9KX0koBrVZAYh1PzwR7KiJ7BG3hFai0vSwmJNlmP
+
+nexvisionlab2@gmail.com - login via Gmail
+API Key : HjkCN65fcRxQjvw2ujWzj5kfu
+API Secret Key : S1HzT8Hw1LhdKRNxbqGwnrfWCZ0fexIAa6tAjWvA7IBWHvzzBn
+Bearer Token : AAAAAAAAAAAAAAAAAAAAAD8ApAEAAAAA9c6bsgRGAgVuA2t6h0FNH2rIkqQ%3Dn7qLX75HVTiXk2kVghnWvzYPjPYbw9IZdROlEUXg34FS2LTE2h
+Access Token: 1683654279134085128-x3yMMkcCr6uTkICSHFk8At2cdpjqBm
+Access Token Secret : r40ScOzKVlxVpu3qJ7xbVv4n33m7FqzQ3EjbJNwMjOBSL

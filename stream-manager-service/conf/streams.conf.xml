@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Configuration>
+  <Inputs>
+    <Input id="feeds">
+      <Parameter name="mongo.host">
+        <![CDATA[mongodb]]>
+      </Parameter>
+      <Parameter name="mongo.database">
+        <![CDATA[Demo]]>
+      </Parameter>
+      <Parameter name="mongodb.username">
+        <![CDATA[${MONGO_USER}]]>
+      </Parameter>
+      <Parameter name="mongodb.password">
+        <![CDATA[${MONGO_PASSWORD}]]>
+      </Parameter>
+      <Parameter name="redis.host">
+        <![CDATA[redis]]>
+      </Parameter>
+    </Input>
+  </Inputs>
+
+  <Storages>
+    <!-- Mongodb storage configuration  -->
+    <Storage id="Mongodb">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.storages.MongoDbStorage]]>
+      </Parameter>
+      <Parameter name="mongodb.host">
+        <![CDATA[mongodb]]>
+      </Parameter>
+      <Parameter name="mongodb.database">
+        <![CDATA[Demo]]>
+      </Parameter>
+      <Parameter name="mongodb.username">
+        <![CDATA[${MONGO_USER}]]>
+      </Parameter>
+      <Parameter name="mongodb.password">
+        <![CDATA[${MONGO_PASSWORD}]]>
+      </Parameter>
+    </Storage>
+
+    <!-- Solr storage configuaration -->
+    <Storage id="Solr">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.storages.SolrStorage]]>
+      </Parameter>
+      <Parameter name="solr.hostname">
+        <![CDATA[http://solr:8983]]>
+      </Parameter>
+      <Parameter name="solr.service">
+        <![CDATA[solr]]>
+      </Parameter>
+      <Parameter name="solr.items.collection">
+        <![CDATA[Items]]>
+      </Parameter>
+      <Parameter name="solr.onlyOriginal">
+        <![CDATA[false]]>
+      </Parameter>
+      <Parameter name="solr.commitWithin">
+        <![CDATA[30000]]>
+      </Parameter>
+    </Storage>
+  </Storages>
+
+  <Filters>
+    <!-- Filter that discards Items with short text -->
+    <!-- <Filter id="LengthFilter">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.filters.LengthItemFilter]]>
+      </Parameter>
+      <Parameter name="length">
+        <![CDATA[2]]>
+      </Parameter>
+    </Filter> -->
+    <Filter id="TagsFilter">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.filters.TagsItemFilter]]>
+      </Parameter>
+      <Parameter name="maxTags">
+        <![CDATA[5]]>
+      </Parameter>
+      <Parameter name="sources">
+        <![CDATA[Twitter]]>
+      </Parameter>
+    </Filter>
+    <!-- EnvironmentalClassifier -->
+    <Filter id="EnvironmentalClassifier">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.filters.EnvironmentalClassifier]]>
+      </Parameter>
+      <Parameter name="threshold">
+        <![CDATA[0.25]]>
+      </Parameter>
+    </Filter>
+		<Filter id="SwearFilter">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.filters.SwearItemFilter]]>
+      </Parameter>
+    </Filter>
+		<Filter id="UrlsFilter">
+			<Parameter name="Classpath">
+				<![CDATA[gr.iti.mklab.sfc.filters.UrlItemFilter]]>
+			</Parameter>
+			<Parameter name="maxUrls">
+				<![CDATA[4]]>
+			</Parameter>
+		</Filter>
+		<!-- <Filter id="TokensFilter">
+			<Parameter name="Classpath">
+				<![CDATA[gr.iti.mklab.sfc.filters.TokensItemFilter]]>
+			</Parameter>
+			<Parameter name="minTokens">
+				<![CDATA[6]]>
+			</Parameter>
+		</Filter> -->
+  </Filters>
+
+  <Processors>
+    <!-- Named Entities Extractor -->
+    <Processor id="NamedEntitiesDetector">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.processors.NamedEntitiesDetector]]>
+      </Parameter>
+      <Parameter name="serializedClassifier">
+        <![CDATA[english.all.3class.distsim.crf.ser.gz]]>
+      </Parameter>
+    </Processor>
+    <!-- LanguageDetector -->
+    <Processor id="LanguageDetector">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.processors.LanguageDetector]]>
+      </Parameter>
+      <Parameter name="profileDirectory">
+        <![CDATA[profiles.sm]]>
+      </Parameter>
+    </Processor>
+    <!-- MinHashExtractor -->
+    <Processor id="Extractor">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.processors.MinHashExtractor]]>
+      </Parameter>
+      <Parameter name="minhashNum">
+        <![CDATA[32]]>
+      </Parameter>
+      <Parameter name="signatureNum">
+        <![CDATA[128]]>
+      </Parameter>
+    </Processor>
+    <!-- HateSpeechDetector -->
+    <Processor id="HateSpeechDetector">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.processors.HateSpeechDetector]]>
+      </Parameter>
+    </Processor>
+  </Processors>
+
+  <Subscribers>
+    <!-- Twitter Subscriber
+    <Subscriber id="Twitter">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.subscribers.impl.TwitterSubscriber]]>
+      </Parameter>
+      <Parameter name="Key">
+        <![CDATA[]]>
+      </Parameter>
+      <Parameter name="Secret">
+        <![CDATA[]]>
+      </Parameter>
+      <Parameter name="AccessToken">
+        <![CDATA[]]>
+      </Parameter>
+      <Parameter name="AccessTokenSecret">
+        <![CDATA[]]>
+      </Parameter>
+      <Parameter name="maxRequests">
+        <![CDATA[180]]>
+      </Parameter>
+      <Parameter name="timeWindow">
+        <![CDATA[15]]>
+      </Parameter>
+    </Subscriber>
+    -->
+  </Subscribers>
+
+  <Streams>
+
+    <!-- Twitter Stream Handler -->
+    <Stream id="Twitter">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.streams.impl.TwitterStream]]>
+      </Parameter>
+      <Parameter name="Key">
+        <![CDATA[HjkCN65fcRxQjvw2ujWzj5kfu]]>
+      </Parameter>
+      <Parameter name="Secret">
+        <![CDATA[S1HzT8Hw1LhdKRNxbqGwnrfWCZ0fexIAa6tAjWvA7IBWHvzzBn]]>
+      </Parameter>
+      <Parameter name="AccessToken">
+        <![CDATA[1683654279134085128-x3yMMkcCr6uTkICSHFk8At2cdpjqBm]]>
+      </Parameter>
+      <Parameter name="AccessTokenSecret">
+        <![CDATA[r40ScOzKVlxVpu3qJ7xbVv4n33m7FqzQ3EjbJNwMjOBSL]]>
+      </Parameter>
+      <Parameter name="maxRequests">
+        <![CDATA[10]]>
+      </Parameter>
+      <Parameter name="timeWindow">
+        <![CDATA[90]]>
+      </Parameter>
+    </Stream>
+
+    <!-- Telegram Stream Handler -->
+    <Stream id="Telegram">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.streams.impl.TelegramStream]]>
+      </Parameter>
+      <Parameter name="Key"> <!-- API Id -->
+        <![CDATA[api-id]]>
+      </Parameter>
+      <Parameter name="Secret"> <!-- API Hash -->
+        <![CDATA[api-hash]]>
+      </Parameter>
+      <Parameter name="ClientId">  <!-- Phone Number -->
+        <![CDATA[phone-number]]>
+      </Parameter>
+      <Parameter name="maxRequests">
+        <![CDATA[180]]>
+      </Parameter>
+      <Parameter name="timeWindow">
+        <![CDATA[15]]>
+      </Parameter>
+    </Stream>
+
+    <!-- LinkedIn Stream Handler -->
+    <Stream id="LinkedIn">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.streams.impl.LinkedInStream]]>
+      </Parameter>
+      <Parameter name="Key"> <!-- User Email -->
+        <![CDATA[nexvisionlab@gmail.com]]>
+      </Parameter>
+      <Parameter name="Secret"> <!-- Password -->
+        <![CDATA[Password2020!]]>
+      </Parameter>
+      <Parameter name="maxRequests">
+        <![CDATA[180]]>
+      </Parameter>
+      <Parameter name="timeWindow">
+        <![CDATA[15]]>
+      </Parameter>
+    </Stream>    
+        
+    <!--  Facebook Stream Handler  -->
+  	<Stream id="Facebook">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.streams.impl.FacebookStream]]>
+      </Parameter>
+      <Parameter name="Key"> <!-- User Email -->
+        <![CDATA[songhwa2019@outlook.com]]>
+      </Parameter>
+      <Parameter name="Secret"> <!-- Password -->
+        <![CDATA[P@ssw0rd123456789]]>
+      </Parameter>
+      <Parameter name="maxRequests">
+        <![CDATA[180]]>
+      </Parameter>
+      <Parameter name="timeWindow">
+        <![CDATA[15]]>
+      </Parameter>
+      </Stream>
+
+    <!--  Tiktok Stream Handler  -->
+  	<Stream id="Tiktok">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.streams.impl.TiktokStream]]>
+      </Parameter>
+      <Parameter name="Key"> <!-- User Email -->
+        <![CDATA[songhwa2019@outlook.com]]>
+      </Parameter>
+      <Parameter name="Secret"> <!-- Password -->
+        <![CDATA[P@ssw0rd123456789]]>
+      </Parameter>
+      <Parameter name="maxRequests">
+        <![CDATA[180]]>
+      </Parameter>
+      <Parameter name="timeWindow">
+        <![CDATA[15]]>
+      </Parameter>
+      </Stream>
+
+    <!--  Amazon Stream Handler  -->
+  	<Stream id="Amazon">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.streams.impl.AmazonStream]]>
+      </Parameter>
+      <Parameter name="Key"> <!-- User Email -->
+        <![CDATA[songhwa2019@outlook.com]]>
+      </Parameter>
+      <Parameter name="Secret"> <!-- Password -->
+        <![CDATA[P@ssw0rd123456789]]>
+      </Parameter>
+      <Parameter name="maxRequests">
+        <![CDATA[180]]>
+      </Parameter>
+      <Parameter name="timeWindow">
+        <![CDATA[15]]>
+      </Parameter>
+      </Stream>
+
+    <!-- YouTube Handler -->
+     	<Stream id="Youtube">
+      		<Parameter name="Classpath">
+           		<![CDATA[gr.iti.mklab.sfc.streams.impl.YoutubeStream]]>
+        	</Parameter>
+          	<Parameter name="Key"><![CDATA[]]></Parameter>
+          	<Parameter name="maxResults"><![CDATA[1000]]></Parameter>
+            <Parameter name="maxRequests"><![CDATA[500]]></Parameter>
+         	<Parameter name="timeWindow"><![CDATA[15]]></Parameter>
+  	</Stream>
+    
+    <!-- Flickr Stream Handler -->
+    	<Stream id="Flickr">
+         	<Parameter name="Classpath">
+            	<![CDATA[gr.iti.mklab.sfc.streams.impl.FlickrStream]]>
+         	</Parameter>
+        	<Parameter name="Key"><![CDATA[89f15d94a042c3b0a7cb8437ab1e2da8]]></Parameter>
+           	<Parameter name="Secret"><![CDATA[60dd6aa5c6e959fd]]></Parameter>
+        	<Parameter name="maxRequests"><![CDATA[900]]></Parameter>
+         	<Parameter name="timeWindow"><![CDATA[15]]></Parameter>
+       	</Stream>
+
+    <!-- Google+ Stream Handler -->
+    	<Stream id="GooglePlus">
+   			<Parameter name="Classpath">
+          		<![CDATA[gr.iti.mklab.sfc.streams.impl.GooglePlusStream]]>
+          	</Parameter>
+         	<Parameter name="Key"><![CDATA[]]></Parameter>
+           	<Parameter name="maxRequests"><![CDATA[100]]></Parameter>
+         	<Parameter name="timeWindow"><![CDATA[15]]></Parameter>
+    	</Stream>
+      
+
+    <!-- Instagram Stream Handler -->
+  	<Stream id="Instagram">
+      <Parameter name="Classpath">
+        <![CDATA[gr.iti.mklab.sfc.streams.impl.InstagramStream]]>
+      </Parameter>
+      <Parameter name="Key"> <!-- User Email -->
+        <![CDATA[nexvisionlab2@gmail.com]]>
+      </Parameter>
+      <Parameter name="Secret"> <!-- Password -->
+        <![CDATA[P@ssw0rd]]>
+      </Parameter>
+      <Parameter name="maxRequests">
+        <![CDATA[180]]>
+      </Parameter>
+      <Parameter name="timeWindow">
+        <![CDATA[15]]>
+      </Parameter>
+      </Stream>
+
+    <!-- RSS Stream Handler -->
+      	<!-- <Stream id="RSS">
+          	<Parameter name="Classpath">
+            		<![CDATA[gr.iti.mklab.sfc.streams.impl.RssStream]]>
+            	</Parameter>
+        	<Parameter name="timeWindow"><![CDATA[30]]></Parameter>
+  	</Stream> -->
+  </Streams>
+</Configuration>

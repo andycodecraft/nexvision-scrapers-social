@@ -1,0 +1,4 @@
+conf/telegramapi.session
+conf/telegramapi.session-journal
+conf/telegram_verf.txt
+mklab-stream-manager/target

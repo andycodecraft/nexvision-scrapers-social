@@ -1,0 +1,23 @@
+.idea
+*.pyc
+__pycache__
+.cache_django
+.cookies
+db.sqlite3
+*/db.sqlite3
+/media/
+.DS_Store
+/venv/
+.env
+stream-manager-service/conf/telegramapi.session
+stream-manager-service/conf/telegramapi.session-journal
+stream-manager-service/conf/telegram_verf.txt
+stream-manager-service/mklab-stream-manager/target
+web-service/site/api/vendor/
+.user-data
+.temp
+
+# big files
+stream-manager-service/python-script/sentiment-analyzer/data/*
+stream-manager-service/python-script/sentiment-analyzer/model/*
+stream-manager-service/python-script/sentiment-analyzer/universal-sentence-encoder-multilingual-qa_3/*
